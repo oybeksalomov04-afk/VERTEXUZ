@@ -1,0 +1,121 @@
+/* ============================================================
+   VERTEX ADMIN — admin.css
+   Super-admin boshqaruv paneli uslublari
+   ============================================================ */
+
+#admin-root{display:none;}
+#admin-root.active{display:block;}
+body.admin-mode > header.nav,
+body.admin-mode > #announce-bar,
+body.admin-mode > main,
+body.admin-mode > footer,
+body.admin-mode > #music-widget,
+body.admin-mode > #back-top{display:none !important;}
+
+/* ---------- login screen ---------- */
+#admin-login-screen{
+  min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+  background:
+    radial-gradient(circle at 80% 20%, var(--teal-dim), transparent 45%),
+    radial-gradient(circle at 15% 85%, var(--gold-dim), transparent 45%), var(--bg);
+}
+.login-box{width:100%; max-width:380px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:40px 34px; box-shadow:var(--shadow);}
+.login-box .logo{justify-content:center; margin-bottom:6px;}
+.login-box h2{text-align:center; font-size:1.3rem; margin:6px 0 4px;}
+.login-box p.sub{text-align:center; color:var(--text-dim); font-size:.82rem; margin-bottom:28px;}
+.login-error{background:rgba(228,87,76,.1); border:1px solid var(--danger); color:var(--danger); font-size:.8rem; padding:10px 14px; border-radius:10px; margin-bottom:16px; display:none;}
+.login-error.show{display:block;}
+.login-box .btn-primary{width:100%; justify-content:center; margin-top:8px;}
+.back-to-site{display:block; text-align:center; margin-top:20px; font-size:.8rem; color:var(--text-dim);}
+.back-to-site:hover{color:var(--gold);}
+
+/* ---------- dashboard shell ---------- */
+#admin-dashboard{display:flex; min-height:100vh;}
+.admin-sidebar{
+  width:260px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--border);
+  padding:26px 18px; display:flex; flex-direction:column; gap:4px; position:sticky; top:0; height:100vh; overflow-y:auto;
+}
+.admin-sidebar .logo{padding:0 10px 20px; border-bottom:1px solid var(--border); margin-bottom:16px;}
+.admin-nav-item{
+  display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:10px; color:var(--text-dim);
+  font-size:.86rem; transition:all .2s; border:none; background:none; width:100%; text-align:left;
+}
+.admin-nav-item:hover{background:var(--surface-2); color:var(--text);}
+.admin-nav-item.active{background:var(--gold-dim); color:var(--gold);}
+.admin-nav-item .n{font-family:'JetBrains Mono'; font-size:.68rem; opacity:.6;}
+.admin-nav-group{font-family:'JetBrains Mono'; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-dim); padding:16px 12px 6px;}
+.admin-logout{margin-top:auto; padding-top:14px; border-top:1px solid var(--border);}
+
+.admin-main{flex:1; padding:34px 40px; max-width:1200px; overflow-x:hidden;}
+.admin-topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; flex-wrap:wrap; gap:14px;}
+.admin-topbar h1{font-size:1.6rem;}
+.admin-topbar p{color:var(--text-dim); font-size:.85rem;}
+
+.admin-panel{display:none;}
+.admin-panel.active{display:block; animation:panelIn .35s var(--ease);}
+@keyframes panelIn{from{opacity:0; transform:translateY(8px);}to{opacity:1; transform:translateY(0);}}
+
+/* ---------- stat cards ---------- */
+.stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:32px;}
+@media (max-width:900px){.stat-row{grid-template-columns:repeat(2,1fr);}}
+.stat-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px;}
+.stat-card span{color:var(--text-dim); font-size:.76rem; font-family:'JetBrains Mono';}
+.stat-card b{display:block; font-size:1.7rem; font-family:'Space Grotesk'; margin-top:6px;}
+
+/* ---------- admin cards / lists ---------- */
+.admin-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px; margin-bottom:20px;}
+.admin-card h3{font-size:1.05rem; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center;}
+.admin-list-item{display:flex; align-items:center; gap:14px; padding:12px; border:1px solid var(--border); border-radius:12px; margin-bottom:10px;}
+.admin-list-item img{width:52px; height:52px; border-radius:8px; object-fit:cover; flex-shrink:0; background:var(--surface-2);}
+.admin-list-item .info{flex:1; min-width:0;}
+.admin-list-item .info b{display:block; font-size:.9rem; margin-bottom:2px;}
+.admin-list-item .info span{color:var(--text-dim); font-size:.76rem;}
+.admin-list-item .actions{display:flex; gap:6px; flex-shrink:0;}
+.mini-btn{width:32px; height:32px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--text-dim); transition:all .2s;}
+.mini-btn:hover{border-color:var(--gold); color:var(--gold);}
+.mini-btn.danger:hover{border-color:var(--danger); color:var(--danger);}
+.mini-btn svg{width:15px; height:15px;}
+.empty-hint{color:var(--text-dim); font-size:.84rem; text-align:center; padding:30px 0;}
+
+/* ---------- form grid ---------- */
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+@media (max-width:700px){.form-grid{grid-template-columns:1fr;}}
+.form-grid .full{grid-column:1/-1;}
+.admin-card .form-field label{color:var(--text-dim);}
+.upload-drop{
+  border:1.5px dashed var(--border); border-radius:12px; padding:26px; text-align:center; cursor:pointer;
+  transition:all .25s; color:var(--text-dim); font-size:.84rem;
+}
+.upload-drop:hover, .upload-drop.dragover{border-color:var(--gold); color:var(--gold); background:var(--gold-dim);}
+.upload-preview{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+.upload-preview .thumb{width:64px; height:64px; border-radius:8px; overflow:hidden; position:relative; border:1px solid var(--border);}
+.upload-preview .thumb img,.upload-preview .thumb video{width:100%; height:100%; object-fit:cover;}
+.upload-preview .thumb button{position:absolute; top:2px; right:2px; width:18px; height:18px; background:rgba(0,0,0,.6); color:#fff; border:none; border-radius:50%; font-size:.7rem; line-height:1;}
+
+.toggle-row{display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--border);}
+.toggle-row:last-child{border-bottom:none;}
+.toggle-row .t-label b{display:block; font-size:.9rem;}
+.toggle-row .t-label span{color:var(--text-dim); font-size:.78rem;}
+.switch{position:relative; width:44px; height:24px; border-radius:100px; background:var(--surface-2); border:1px solid var(--border); flex-shrink:0; transition:all .25s;}
+.switch i{position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:var(--text-dim); transition:all .25s var(--ease);}
+.switch.on{background:var(--teal-dim); border-color:var(--teal);}
+.switch.on i{transform:translateX(20px); background:var(--teal);}
+
+.tag-badge{display:inline-block; font-size:.68rem; font-family:'JetBrains Mono'; padding:3px 10px; border-radius:100px; background:var(--surface-2); color:var(--text-dim); border:1px solid var(--border); margin-right:6px;}
+.tag-badge.on{color:var(--ok); border-color:var(--ok);}
+.tag-badge.off{color:var(--danger); border-color:var(--danger);}
+
+.admin-mobile-bar{display:none;}
+@media (max-width:900px){
+  .admin-sidebar{position:fixed; left:-280px; top:0; z-index:800; transition:left .3s var(--ease); box-shadow:var(--shadow);}
+  .admin-sidebar.open{left:0;}
+  .admin-main{padding:20px;}
+  .admin-mobile-bar{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;}
+}
+@media (max-width:480px){
+  .login-box{padding:30px 22px;}
+  .admin-main{padding:14px;}
+  .stat-row{grid-template-columns:1fr 1fr; gap:10px;}
+  .admin-card{padding:16px;}
+  .admin-topbar h1{font-size:1.3rem;}
+}
